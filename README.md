@@ -57,15 +57,19 @@ java -version
 
 ### 4.2. Khởi tạo Test Plan
 Tạo dự án gốc chứa toàn bộ các script mô phỏng, đặt tên: `Kiem thu hieu nang API JSONPlaceholder`.
-![Test Plan](images/01-test-plan.png.png)
+<img width="1505" height="861" alt="image" src="https://github.com/user-attachments/assets/ef392894-f53b-4f75-be71-4ef1d2e89f08" />
+
 
 ### 4.3. Định nghĩa Thread Group
 Bảng điều khiển cung lượng truy cập ảo. Các tham số được điền dựa theo dự tính Kịch bản phần 3. 
-![Thread Group](images/02-thread-group.png.png)
+<img width="1493" height="663" alt="image" src="https://github.com/user-attachments/assets/ec46c222-ac89-42c3-a061-221557eac12c" />
+
 
 ### 4.4. Cài đặt HTTP Request
 Định tuyến máy khách thực hiện gọi hàm GET vào Endpoint bài toán (`/posts`).
-![HTTP Request](images/03-http-request.png.png)
+<img width="1506" height="691" alt="image" src="https://github.com/user-attachments/assets/a9a51946-dc4a-474e-b8d7-abb730cabda9" />
+
+
 
 ### 4.5. Thêm Response Assertion
 Bảo vệ độ tin cậy của bài test bằng cách loại bỏ các request bị lỗi. Gán các trường:
@@ -84,7 +88,8 @@ Thu thập và trình bày thông tin output:
 
 ### 5.1. Giám sát chi tiết (View Results Tree)
 Tất cả requests đều báo cờ xanh (`Response code: 200`, `Error Count: 0`). Server tiếp nhận và trả đủ dữ liệu JSON.
-![View Results Tree](images/04-view-results-tree.png.png)
+<img width="1515" height="911" alt="image" src="https://github.com/user-attachments/assets/9e2637b9-33d2-4244-af15-9f9931eeaacf" />
+
 
 ### 5.2. Báo cáo Tổng quát (Summary Report)
 Báo cáo chỉ ra tốc độ và lưu lượng truyền tải:
@@ -92,15 +97,9 @@ Báo cáo chỉ ra tốc độ và lưu lượng truyền tải:
 - **Average / Min / Max:** Đo lường độ trễ (latency).
 - **Error %:** Tỉ lệ request thất bại (Yêu cầu mức lý tưởng là 0).
 - **Throughput:** Lưu lượng giải quyết mỗi giây.
-![Summary Report](images/05-summary-report.png.png)
+<img width="1507" height="716" alt="image" src="https://github.com/user-attachments/assets/b5b72959-8b01-43bc-b7ec-cc91e525ee47" />
 
-### 5.3. Báo cáo Phân vị (Aggregate Report)
-Cung cấp góc nhìn về hiệu năng thực tế (percentiles):
-- **Median (50% Line):** Thời gian trung vị đáp ứng.
-- **90% / 95% / 99% Line:** Cận trên của thời gian tải cho phần lớn user, giúp tìm ra các request "cá biệt" chạy chậm.
-![Aggregate Report](images/06-aggregate-report.png.png)
-
-### 5.4. Đánh giá chung
+### 5.3. Đánh giá chung
 * Ghi nhận tỉ lệ `Error = 0%` trên 50 requests (10 concurrent users x 5 times).
 * Thời gian thiết lập ổn định, hệ thống hoạt động trơn tru trong kịch bản hiện tại. 
 * Do API là Mock/Fake Platform (dữ liệu tĩnh), Throughput đáp ứng rất tốt, không lộ ra điểm thắt nút cổ chai (bottleneck) ở chuẩn cấu hình nhỏ.
